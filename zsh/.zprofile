@@ -6,9 +6,5 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
   [[ -f /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-# ─── mise — language version manager (replaces rbenv + nodenv) ───────────────
-# Manages Node, Ruby, Go, Python, Erlang, Elixir, and 100+ others.
-# Versions declared in .mise.toml at repo/project root.
-if command -v mise &>/dev/null; then
-  eval "$(mise activate zsh)"
-fi
+# mise is activated in .zshrc, not here: its prompt hooks must be set up in
+# every interactive shell (zellij panes are not login shells).

@@ -1,0 +1,13 @@
+# Global gitignore (stowed to ~/.config/git/ignore — git's default excludes path)
+
+.DS_Store
+tags
+.rgignore
+.env
+.env.local
+.mise.local.toml
+
+# AI agents: personal/local files
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/

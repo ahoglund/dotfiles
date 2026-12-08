@@ -1,0 +1,14 @@
+# mise — global tool versions (stowed to ~/.config/mise/config.toml)
+# https://mise.jdx.dev
+#
+# Override per-project with a .mise.toml, .ruby-version or .nvmrc in that repo.
+# Per-project env vars (API keys etc.) can go in that repo's .mise.toml [env].
+
+[tools]
+node = "lts"
+ruby = "3"
+"npm:@openai/codex" = "latest" # Codex CLI — same install path on macOS and Linux
+
+[settings]
+# Honor .ruby-version / .nvmrc / .node-version files (rbenv/nodenv compatibility)
+idiomatic_version_file_enable_tools = ["ruby", "node"]
