@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# ai-notify — desktop notification when an AI agent needs you.
+#
+# As a Claude Code Notification hook: reads the hook JSON on stdin
+#   (.message, .title, .cwd, .notification_type).
+# By hand: ai-notify "message" ["title"]
+set -euo pipefail
+
+if [[ $# -gt 0 ]]; then
+  message="$1"
+  title="${2:-AI agent}"
+else
+  input=$(cat)
+  case "$(jq -r '.notification_type // empty' <<<"$input")" in
+    auth_success | elicitation_complete | elicitation_response) exit 0 ;;
+  esac
+  message=$(jq -r '.message // "Needs your attention"' <<<"$input")
+  cwd=$(jq -r '.cwd // empty' <<<"$input")
+  project="${cwd##*/}"
+  title="$(jq -r '.title // "Claude Code"' <<<"$input")${project:+ — $project}"
+fi
+
+case "$(uname -s)" in
+  Darwin)
+    # Pass text as argv so quotes in the message can't break the AppleScript.
+    osascript - "$title" "$message" <<'APPLESCRIPT'
+on run argv
+  display notification (item 2 of argv) with title (item 1 of argv)
+end run
+APPLESCRIPT
+    ;;
+  *)
+    if command -v notify-send &>/dev/null; then
+      notify-send --app-name="AI agent" "$title" "$message"
+    fi
+    ;;
+esac

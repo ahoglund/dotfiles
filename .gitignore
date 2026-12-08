@@ -1,12 +1,7 @@
 .DS_Store
 gitconfig
 tags
-
-# Fish (deprecated — using zsh now, leaving for reference)
-fish/private.fish
-fish/os.fish
-fish/functions/fish_user_key_bindings.fish
-fish/functions/fzf_key_bindings.fish
+Brewfile.lock.json
 
 # Zsh private/OS-specific files (created by setup.sh, never committed)
 .zsh_private

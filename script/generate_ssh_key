@@ -1,3 +1,11 @@
-email=$1
-ssh-keygen -t rsa -b 4096 -C $1
-eval "$(ssh-agent -s)"
+#!/bin/bash
+# Usage: script/generate_ssh_key you@example.com
+set -euo pipefail
+
+email="${1:?usage: $0 <email>}"
+ssh-keygen -t ed25519 -C "$email" -f "$HOME/.ssh/id_ed25519"
+
+echo
+echo "Next:"
+echo "  ssh-add ~/.ssh/id_ed25519        # macOS: ssh-add --apple-use-keychain ~/.ssh/id_ed25519"
+echo "  gh ssh-key add ~/.ssh/id_ed25519.pub"

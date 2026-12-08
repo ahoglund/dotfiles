@@ -14,6 +14,18 @@ if [[ "$os" == "Darwin" ]]; then
   fi
   eval "$(/opt/homebrew/bin/brew shellenv)"
 
+  # Apps installed by hand (outside brew) make `brew bundle` fail; adopt them
+  # first, or reinstall over them if the versions don't match.
+  adopt_cask() {
+    local cask="$1" app="$2"
+    if [[ -d "/Applications/$app" ]] && ! brew list --cask "$cask" &>/dev/null; then
+      echo "==> Adopting $app into Homebrew..."
+      brew install --cask --adopt "$cask" || brew install --cask --force "$cask"
+    fi
+  }
+  adopt_cask ghostty Ghostty.app
+  adopt_cask ollama-app Ollama.app
+
   echo "==> Installing Brewfile packages..."
   brew bundle --file="$dotfiles_dir/Brewfile"
 fi
@@ -21,8 +33,8 @@ fi
 # ─── Linux (Arch/Omarchy): pacman + mise ─────────────────────────────────────
 if [[ "$os" == "Linux" ]]; then
   echo "==> Installing Arch packages..."
-  sudo pacman -S --needed --noconfirm \
-    $(grep -v '^#\|^$' "$dotfiles_dir/packages.arch")
+  mapfile -t arch_pkgs < <(grep -v '^#\|^$' "$dotfiles_dir/packages.arch")
+  sudo pacman -S --needed --noconfirm "${arch_pkgs[@]}"
 
   # mise is not in the official Arch repos — install via the official script
   if ! command -v mise &>/dev/null; then
@@ -62,10 +74,10 @@ clone_if_missing \
   https://github.com/zsh-users/zsh-history-substring-search \
   "$ZSH_CUSTOM/plugins/zsh-history-substring-search"
 
-# ─── mise: install language versions from .mise.toml ─────────────────────────
-if command -v mise &>/dev/null; then
-  echo "==> Installing language versions via mise..."
-  mise install --cd "$dotfiles_dir"
+# ─── Claude Code (native installer, auto-updates) ────────────────────────────
+if ! command -v claude &>/dev/null && [[ ! -x "$HOME/.local/bin/claude" ]]; then
+  echo "==> Installing Claude Code..."
+  curl -fsSL https://claude.ai/install.sh | bash
 fi
 
 # ─── Set zsh as default shell ─────────────────────────────────────────────────
@@ -81,6 +93,12 @@ fi
 # ─── Dotfile symlinks ─────────────────────────────────────────────────────────
 echo "==> Linking dotfiles..."
 "$dotfiles_dir/setup.sh"
+
+# ─── mise: install global tools (needs ~/.config/mise/config.toml from setup.sh)
+if command -v mise &>/dev/null; then
+  echo "==> Installing Node, Ruby, Codex CLI via mise..."
+  mise install
+fi
 
 echo ""
 echo "==> Done! Start a new terminal session to use zsh."

@@ -66,7 +66,13 @@ alias git_conflicts='git diff --name-only --diff-filter=U'
 alias zellijconf='nvim ~/.config/zellij/config.kdl'
 alias vimrc='nvim ~/.config/nvim/init.lua'
 alias zshrc='nvim ~/.zshrc'
-alias agl='ag -l'
+
+# ─── AI agents ────────────────────────────────────────────────────────────────
+alias cl='claude'
+alias clc='claude --continue'          # pick up the last session in this dir
+alias clr='claude --resume'            # choose a past session
+alias clw='claude --worktree'          # isolated git worktree: clw <name>
+alias zai='zellij --layout ai'         # nvim | claude --ide | shell
 
 # Rails/Spring aliases
 alias sps='spring status'
@@ -92,6 +98,7 @@ export GOBIN="$GOPATH/bin"
 export GO111MODULE=auto
 export ERL_AFLAGS="-kernel shell_history enabled" # Erlang/IEx history
 
+export PATH="$HOME/.local/bin:$PATH"            # claude, mise (Linux), uv tools
 export PATH="$HOME/bin:$PATH"
 export PATH="$GOBIN:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"             # Rust
@@ -101,6 +108,13 @@ export PATH="$HOME/.config/yarn/global/node_modules/.bin:$PATH"
 # macOS: GNU sed (brew install gnu-sed)
 if [[ -d "/opt/homebrew/opt/gnu-sed/libexec/gnubin" ]]; then
   export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
+fi
+
+# ─── mise — runtime versions (Node, Ruby, Codex CLI, ...) ─────────────────────
+# Global versions: ~/.config/mise/config.toml. Per-project: .mise.toml or
+# .ruby-version / .nvmrc in that repo. Also loads per-project env via [env].
+if command -v mise &>/dev/null; then
+  eval "$(mise activate zsh)"
 fi
 
 # ─── Private and OS-specific configs ──────────────────────────────────────────

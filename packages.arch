@@ -2,19 +2,26 @@
 # Used by install.sh on Linux. Install with:
 #   sudo pacman -S --needed --noconfirm $(grep -v '^#\|^$' packages.arch)
 #
-# mise (Node, Ruby, etc.) is installed separately via curl https://mise.run | sh
-# as it's not in the official repos.
+# mise (Node, Ruby, Codex CLI) is installed separately via curl https://mise.run | sh
+# Claude Code is installed via its native installer (see install.sh).
 
 stow
 zsh
 zellij
 neovim
 ripgrep
+fd
+ast-grep
 fzf
 jq
 ctags
+shellcheck
+uv
 gnupg
 github-cli
+git-delta
+lazygit
 yarn
 starship
+ollama
 base-devel

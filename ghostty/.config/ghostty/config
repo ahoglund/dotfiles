@@ -1,0 +1,17 @@
+# Ghostty — macOS terminal (on Linux, Omarchy manages the terminal config)
+# All options: ghostty +show-config --default --docs
+# Reload: Cmd+Shift+,
+
+# Option acts as Alt/Meta, so Alt shortcuts reach the app:
+# Claude Code (Alt+p model, Alt+t thinking), zsh word motions, zellij.
+macos-option-as-alt = true
+
+# Long agent transcripts: keep plenty of scrollback (bytes).
+scrollback-limit = 100000000
+
+copy-on-select = clipboard
+
+# Allow OSC 9/777 desktop notifications from apps.
+desktop-notifications = true
+
+window-save-state = always

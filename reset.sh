@@ -1,36 +1,14 @@
 #!/bin/bash
+# reset.sh — remove the symlinks setup.sh created (stow --delete).
+# Only links are removed: your files, ~/.gitconfig, ~/.zsh_private, ~/.zsh_os,
+# installed tools and the *.pre-dotfiles backups made by setup.sh stay put.
+set -euo pipefail
 
-exec 2>&1
-set -x
+dotfiles_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-rm -f $HOME/bin
+packages=(zsh zellij ruby nvim bin gpg misc mise git claude codex hammerspoon ghostty)
 
-rm -rf $HOME/.oh-my-zsh
-rm -rf $HOME/.oh-my-bash
-rm -rf $HOME/.config
-rm -rf $HOME/.gnupg
-rm -rf $HOME/.fzf
-rm -rf $HOME/.hammerspoon
-rm -rf $HOME/.config
-rm -rf $HOME/.git_template
-rm -rf $HOME/.clipper.json
-
-rm -rf $HOME/.config/zellij
-rm -f $HOME/.bash_profile
-rm -f $HOME/.gitconfig
-rm -f $HOME/.gemrc
-rm -f $HOME/.bash_private
-rm -f $HOME/.zsh_private
-rm -f $HOME/.profile
-rm -f $HOME/.zprofile
-rm -f $HOME/creation.log
-rm -f $HOME/.fzf.bash
-rm -f $HOME/.fzf.zsh
-rm -f $HOME/.zshrc
-rm -f $HOME/.zsh_history
-rm -f $HOME/.shell.pre-oh-my-zsh
-rm -f $HOME/.zshrc.pre-oh-my-zsh*
-rm -f $HOME/.bash_history
-rm -f $HOME/.bashrc
-rm -f $HOME/.ctags
-rm -f $HOME/.viminfo
+for pkg in "${packages[@]}"; do
+  stow --dir="$dotfiles_dir" --target="$HOME" --delete "$pkg"
+  echo "  unlinked: $pkg"
+done
